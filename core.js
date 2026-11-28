@@ -166,16 +166,16 @@
   var TOURS = [
     // One Florence walking tour. The two extra destinations cost extra: pricesX is the price with them
     // (the same as the old "tour 2", which the booking system still uses for these bookings).
-    { id: "t1", city: "florence", kind: "t", dur: "2.5–3.5", prices: [150], pricesX: [170], flat: true, max: 6,
+    { id: "t1", city: "florence", kind: "t", dur: "2.5–3.5", prices: [150, 40], pricesX: [170, 40],
       en: { t: "Florence cultural walking tour", d: "See the main sights and hidden corners of Florence with an Armenian-speaking guide.",
         g: [G("", ["Santa Maria Novella church", "Officina Santa Maria Novella pharmacy", "Duomo, Santa Maria del Fiore", "Piazza della Repubblica", "Casa di Dante (Dante's house)", "Porcellino (the wild boar statue)", "Piazza della Signoria", "Uffizi Gallery", "Ponte Vecchio", "Palazzo Pitti"]),
             G("Extra destinations (additional payment)", ["San Miniato church (Saint Minas)", "Piazzale Michelangelo, with a wide view of the city"],
-              ["Extra payment: +€20 for the group (1–6 people). Adds about 1 hour.", "Taxi to the extra destinations is available: €20–30 per car for 3–4 people."])],
+              ["Extra payment: +€20 for the group. Adds about 1 hour.", "Taxi to the extra destinations is available: €20–30 per car for 3–4 people."])],
         n: ["A walking tour. No museum interiors are planned."] },
       hy: { t: "Քաղաքային տուր Ֆլորենցիայում", d: "Բացահայտեք Ֆլորենցիան հայախոս գիդի ուղեկցությամբ՝ քաղաքի գլխավոր և թաքնված անկյունները։",
         g: [G("", ["Սանտա Մարիա Նովելլա (Santa Maria Novella)", "Սանտա Մարիա Նովելլա դեղատուն (Officina Santa Maria Novella)", "Դուոմո՝ Սանտա Մարիա դել Ֆիորե", "Հանրապետության հրապարակ (Piazza della Repubblica)", "Դանթեի տուն (Casa di Dante)", "Վայրի խոզուկ (Porcellino)", "Սինյորիայի հրապարակ (Piazza della Signoria)", "Ուֆֆիցի պատկերասրահ (Galleria degli Uffizi)", "Հին կամուրջ (Ponte Vecchio)", "Պիտտի դղյակ (Palazzo Pitti)"]),
             G("Լրացուցիչ վայրեր (հավելյալ վճարով)", ["San Miniato / Սուրբ Մինաս եկեղեցի", "Միքելանջելոյի հրապարակ (հիասքանչ տեսարան քաղաքի վրա)"],
-              ["Հավելյալ վճար՝ +20 եվրո խմբի համար (1–6 անձ)։ Տուրը երկարում է մոտ 1 ժամով։", "Լրացուցիչ վայրեր հասնելու համար հասանելի է տաքսի՝ 20–30 եվրո մեկ մեքենա, 3–4 անձ։"])],
+              ["Հավելյալ վճար՝ +20 եվրո խմբի համար։ Տուրը երկարում է մոտ 1 ժամով։", "Լրացուցիչ վայրեր հասնելու համար հասանելի է տաքսի՝ 20–30 եվրո մեկ մեքենա, 3–4 անձ։"])],
         n: ["Զբոսանքը ոտքով է, թանգարանների ներսում այցելություններ չեն նախատեսված։"] } },
     { id: "t5", city: "florence", kind: "e", from: 75, dur: "2.5",
       en: { t: "Authentic cooking class in Florence", d: "An authentic cooking experience in Florence, with dishes made from scratch.",
@@ -234,7 +234,7 @@
         g: [G("Route", ["Pickup from your hotel in Florence", "Cinque Terre"])], n: ["Private tour by minivan, up to 6 people.", "Wine tasting and lunch at the wineries are not included in the tour price and are paid separately on site: wine tasting €35, lunch with wine tasting €65 per person."] },
       hy: { t: "Չինկվե Տերե", d: "Մեկ օր Չինկվե Տերեի հինգ գունավոր ծովափնյա գյուղերում։",
         g: [G("Երթուղի", ["Դիմավորում Ֆլորենցիայի ձեր հյուրանոցից", "Չինկվե Տերե"])], n: ["Անհատական տուր մինիվենով՝ մինչև 6 անձ։", "Գինու համտեսը և ճաշը գինեգործարաններում ներառված չեն տուրի արժեքի մեջ և վճարվում են առանձին՝ տեղում․ գինու համտես՝ 35 եվրո, ճաշ գինու համտեսով՝ 65 եվրո մեկ անձի համար։"] } },
-    { id: "t3", city: "rome", kind: "t", dur: "3–4", prices: [180], flat: true, max: 6,
+    { id: "t3", city: "rome", kind: "t", dur: "3–4", prices: [180, 40],
       en: { t: "Rome cultural walking tour", d: "A walk through Rome's historic sites and landmarks. Let's discover the city's beautiful corners and colourful Rome together.",
         g: [G("City tour", ["Colosseum", "Arch of Constantine", "Trajan's Markets (Mercati di Traiano)", "Capitoline Hill (Campidoglio)", "Vittorio Emanuele II Monument", "Trevi Fountain", "Coffee break", "Spanish Steps", "Church of Sant'Ignazio", "Pantheon", "Sapienza University (Palazzo della Sapienza)", "Piazza Navona"])], n: [] },
       hy: { t: "Մշակութային զբոսատուր Հռոմում", d: "Զբոսանք Հռոմի պատմական և տեսարժան վայրերով։ Բացահայտենք միասին քաղաքի գեղեցիկ անկյուններն ու կոլորիտային Հռոմը։",
@@ -259,8 +259,8 @@
         g: [G("Վատիկան", ["Սուրբ Հրեշտակի կամուրջ և Սուրբ Հրեշտակի ամրոց", "Վատիկան պետություն", "Սուրբ Պետրոսի հրապարակ", "Սուրբ Գրիգոր Լուսավորչի հրապարակ", "Սուրբ Պետրոսի տաճար", "Միքելանջելոյի «Պիետա»", "Բեռնինիի «Բալդակին»"]),
             G("Վատիկանի թանգարաններ", ["Սուրճի ընդմիջում", "Վատիկանի թանգարաններ՝ պապական հավաքածուներ, քանդակներ և Վերածննդի գլուխգործոցներ", "Սիքստինյան կապելլա՝ Միքելանջելոյի նշանավոր որմնանկարներով"])],
         n: ["Վատիկանի թանգարանների տոմսերը ներառված չեն։"] } },
-    // Rome and the Vatican, combined: €220 for the group (1–6 people). Starts at the Colosseum and ends at St Peter's; no Vatican Museums.
-    { id: "t17", city: "rome", also: ["vatican"], kind: "t", prices: [220], flat: true, max: 6,
+    // Rome and the Vatican, combined: €220 for 2 people, +€40 for each extra person. Starts at the Colosseum and ends at St Peter's; no Vatican Museums.
+    { id: "t17", city: "rome", also: ["vatican"], kind: "t", prices: [220, 40],
       en: { t: "Rome and the Vatican", d: "A combined tour: from the Colosseum through Rome's main landmarks to the Vatican, St Peter's Square and the Basilica.",
         g: [G("Rome", ["Colosseum", "Arch of Constantine", "Trajan's Markets (Mercati di Traiano)", "Capitoline Hill (Campidoglio)", "Vittorio Emanuele II Monument", "Trevi Fountain", "Coffee break", "Pantheon", "Piazza Navona"]),
             G("Vatican", ["Ponte Sant'Angelo and Castel Sant'Angelo", "St Peter's Square", "St Peter's Basilica: Michelangelo's Pietà and Bernini's Baldacchino"],
@@ -829,10 +829,8 @@
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function t() { return UI[state.lang]; }
 
-  // Prices: flat rates for 2, 3, 4… people (one number each), and the last number is the per-person rate for bigger groups.
-  //  Florence [140, 180, 200, 40] = 2:140, 3:180, 4:200, 5+: 40 each. Rome [160, 200, 240, 280, 40] = 2…5 flat, 6+: 40 each.
-  // prices: one number = one price for the whole group (1–6 people); a list = flat prices for 2, 3, 4… people, the last one per person after that
-  function priceFor(p, n) { if (p.length === 1) return p[0]; var f = p.length - 1, i = Math.max(0, n - 2); return i < f ? p[i] : p[f] * n; }
+  // prices: one number = one price for the whole group (Tuscany, 1–6 people); two numbers = [price for 2 people, added for each extra person], e.g. Rome [180, 40] = 2:180, 3:220, 4:260
+  function priceFor(p, n) { return p.length === 1 ? p[0] : p[0] + p[1] * Math.max(0, n - 2); }
   // A tour's total for n adults, with its "plus" (an amount added on top of the prices). fromPrice: the smallest price on cards.
   function tourPrice(x, n) { return priceFor(x.prices, n) + (x.plus || 0); }
   function fromPrice(x) { return x.prices ? x.prices[0] + (x.plus || 0) : x.from; }
