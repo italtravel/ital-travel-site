@@ -445,6 +445,19 @@ a.bx { text-decoration: none; }
 /* Instagram reel covers (tap = open the reel on Instagram) */
 .dt-reels { margin-top: 26px; }
 #ig-reels { margin: 0 0 26px; }
+/* Guest reviews (from Google) */
+.rv-sum { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: -6px 0 18px; color: var(--muted); }
+.rv-sum b { font-size: 1.35rem; color: var(--ink); }
+.rv-g { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #fff; font-weight: 700; color: #4285F4; box-shadow: 0 0 0 1px var(--line); }
+.rv-stars { color: #E2A33B; letter-spacing: 2px; font-size: 1.05rem; }
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.rv { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px 22px; box-shadow: 0 18px 34px -30px rgba(20,32,25,.35); }
+.rv-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.rv-top b { display: block; }
+.rv-top small { color: var(--muted); font-size: .85rem; }
+.rv-av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--verde-d); font-weight: 700; flex: none; }
+.rv blockquote { margin: 8px 0 0; line-height: 1.6; color: var(--ink); }
+.rv-tr { display: block; margin-top: 10px; color: var(--muted); font-size: .8rem; }
 .dt-reels:empty { display: none; }
 .dt-reels h2 { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; margin-bottom: 12px; }
 .reels { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
@@ -876,6 +889,13 @@ body.bk-open { overflow: hidden; }
   <section class="sec" id="team" style="padding-top:0">
     <div class="sec-h" style="justify-content:center"><h2 data-t="guidesH"></h2></div>
     <div class="gg" id="guides"></div>
+  </section>
+
+  <!-- Guest reviews, copied from our Google profile (REVIEWS below; add new ones there) -->
+  <section class="sec" id="reviews" style="padding-top:0" aria-labelledby="rv-h">
+    <div class="sec-h"><h2 id="rv-h" data-t="revH"></h2><a class="ig-follow" href="https://share.google/5WpvLUTDWLfE3rj8a" target="_blank" rel="noopener"><span data-t="revAll"></span> →</a></div>
+    <div class="rv-sum" id="rv-sum"></div>
+    <div class="rv-grid" id="rv-list"></div>
   </section>
 
   <!-- Latest Instagram posts (Behold feed, IG_FEED in core.js) -->
@@ -1740,8 +1760,38 @@ body.bk-open { overflow: hidden; }
     }
   })();
 
+  // Guest reviews from our Google profile (5.0 ★). Texts are the guests' own words; "en" is the guest's own English
+  // when they wrote one, otherwise our translation (marked "translated"). Newest first.
+  var REVIEWS = [
+    { name: "Marta Asatryan", date: "2026-11",
+      hy: "Ital Travel-ի հետ բացահայտեցինք Ֆլորենցիան։ Երեք անմոռանալի օր՝ լի գեղեցիկ պահերով, տպավորություններով ու քաղաքը զգալու իսկական հաճույքով։ Վայելել ենք ամեն մի րոպեն։ Բանիմաց ուղեկցող, ով ոչ միայն հրաշալի ճանաչում է քաղաքը, այլև ապրում է նրա ռիթմով։ Եվ, իհարկե, Ֆլորենցիայի մթնոլորտը՝ պրոսեկո, ապերոլ, աֆոգատո… 🇮🇹 Եթե Իտալիա, ապա միայն Ital Travel-ի հետ։ Խորհուրդ եմ տալիս ամբողջ սրտով։ ❤️",
+      en: "We discovered Florence with Ital Travel, and what an unforgettable experience it was! Three wonderful days, filled with beautiful moments, amazing impressions, and the joy of truly experiencing the city. We enjoyed every single minute. A knowledgeable guide who not only knows the city inside out but also lives and breathes its rhythm. And, of course, the true Florentine atmosphere: Prosecco, Aperol, and Affogato… 🇮🇹 If you’re travelling to Italy, I wholeheartedly recommend doing it with Ital Travel! ❤️" },
+    { name: "Ara Tsatryan", date: "2026-11", tr: true,
+      hy: "Լավ կազմակերպված ծառայություն և պրոֆեսիոնալ մոտեցում։ Շնորհակալություն մեր հայախոս զբոսավարներին, որոնց շնորհիվ Իտալիան բացահայտեցինք բոլորովին այլ տեսանկյունից։",
+      en: "Well-organised service and a professional approach. Thank you to our Armenian-speaking guides, thanks to whom we discovered Italy from a completely different perspective." },
+    { name: "Karen Harutyunyan", date: "2026-11", tr: true,
+      hy: "Շնորհակալ ենք Ital Travel-ի թիմին՝ Իտալիայում անցկացրած գեղեցիկ օրերի համար։ Միասին զբոսնել ենք Ֆլորենցիայում և Հռոմում, ունեցել հետաքրքիր ու բովանդակալից շրջագայություններ։ Շատ գոհ ենք։",
+      en: "We are grateful to the Ital Travel team for the beautiful days we spent in Italy. We walked together through Florence and Rome and had interesting, meaningful tours. We are very happy." },
+    { name: "Tigran Avagyan", date: "2026-11", tr: true,
+      hy: "Շնորհակալություն լավ օրերի համար Իտալիայում...",
+      en: "Thank you for the lovely days in Italy..." }
+  ];
+  function drawReviews() {
+    var list = $("rv-list"); if (!list) return;
+    var hy = IT.state.lang === "hy", u = IT.t();
+    var MON = hy ? ["Հունվար", "Փետրվար", "Մարտ", "Ապրիլ", "Մայիս", "Հունիս", "Հուլիս", "Օգոստոս", "Սեպտեմբեր", "Հոկտեմբեր", "Նոյեմբեր", "Դեկտեմբեր"]
+                 : ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var mon = function (d) { var p = d.split("-"); return MON[+p[1] - 1] + " " + p[0]; };
+    var stars = '<span class="rv-stars" aria-label="5/5">★★★★★</span>';
+    $("rv-sum").innerHTML = '<span class="rv-g" aria-hidden="true">G</span><b>5.0</b>' + stars + '<span>' + esc(u.revCount.replace("{n}", REVIEWS.length)) + "</span>";
+    list.innerHTML = REVIEWS.map(function (r) {
+      return '<figure class="rv"><div class="rv-top"><span class="rv-av" aria-hidden="true">' + esc(r.name.charAt(0)) + '</span><div><b>' + esc(r.name) + "</b><small>" + esc(mon(r.date)) + " · Google</small></div></div>" +
+        stars + "<blockquote>" + esc(hy ? r.hy : r.en) + "</blockquote>" + (!hy && r.tr ? '<small class="rv-tr">' + esc(u.revTr) + "</small>" : "") + "</figure>";
+    }).join("");
+  }
+
   IT.init({
-    after: function () { viewSeo(); drawCat(); fillSearch(); drawN(); drawFan(); drawBoxes(); drawTour(); drawOcc(); fixFoot(); if (open) dtFoot(); drawTI(); },
+    after: function () { viewSeo(); drawCat(); fillSearch(); drawN(); drawFan(); drawBoxes(); drawTour(); drawOcc(); drawReviews(); fixFoot(); if (open) dtFoot(); drawTI(); },
     // Our team: round photos; each opens the person's own page
     guides: function (list) {
       var u = IT.t(), GC = ["var(--verde)", "var(--rosso)", "var(--verde-d)"];
