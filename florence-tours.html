@@ -1099,7 +1099,7 @@ body.bk-open { overflow: hidden; }
     { grp: "tuscanyPriv", img: "img/si-duomo.jpg", pos: "50% 52%", desc: function () { return GROUPS.tuscanyPriv[IT.state.lang === "hy" ? "dhy" : "den"]; }, n: function () { return GROUPS.tuscanyPriv.ids.length; }, act: "group:tuscanyPriv", link: "seeTours" },
     { key: "sv4", img: "img/tu-wine-table.jpg", pos: "50% 55%", desc: function () { var x = byId("t6"); return x ? IT.L(x).d : ""; }, n: function () { return IT.TOURS.filter(function (x) { return inCity(x, "tuscany"); }).length; }, act: "city:tuscany", link: "seeTuscany" },
     { key: "sv5", img: "img/hero-cooking-1680.jpg", ring: "img/cooking-1680-s.jpg", pos: "50% 55%", desc: function () { var x = byId("t5"); return x ? IT.L(x).d : ""; }, act: "tour:t5", link: "seeClass" },
-    { key: "sv3", img: "img/transfer.jpg", pos: "50% 62%", small: true, desc: function () { var x = byId("tr1"); return x ? IT.L(x).d : ""; }, act: "tour:tr1", link: "seeTransfer" }
+    { key: "sv3", img: "img/transfer.jpg", pos: "50% 62%", desc: function () { var x = byId("tr1"); return x ? IT.L(x).d : ""; }, act: "tour:tr1", link: "seeTransfer" }
   ];
   // The site opens on the Colosseum slide (first in the list), then the slides turn every 3 seconds in the order above
   var N = CATS.length, cur = 0, timer = null, STEP = 360 / N;
