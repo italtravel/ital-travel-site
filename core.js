@@ -288,9 +288,9 @@
         g: [G("Սուրբ Ղազար կղզի", ["Նավակով՝ ծովածոցով դեպի կղզի", "Մխիթարյան վանքը՝ հայ միաբանների տունը 1717 թվականից", "Եկեղեցին և վանքի բակը",
               "Թանգարանն ու գրադարանը՝ հին հայկական ձեռագրերով և հազվագյուտ գրքերով", "Սենյակը, որտեղ լորդ Բայրոնը հայերեն էր սովորում"],
               ["Կղզի տանող նավակի և վանքի մուտքի տոմսերը ներառված չեն։"])], n: [] } },
-    { id: "tr1", city: "rome", kind: "r", from: 50,
-      en: { t: "Rome airport transfer", d: "Transfer from Rome airport to the city center or the station.", g: [G("Routes", ["Rome airport → city center", "Rome airport → station"])], n: [] },
-      hy: { t: "Տրանսֆեր Հռոմի օդանավակայանից", d: "Տրանսֆեր Հռոմի օդանավակայանից դեպի քաղաքի կենտրոն կամ կայարան։", g: [G("Ուղղություններ", ["Հռոմի օդանավակայան → քաղաքի կենտրոն", "Հռոմի օդանավակայան → կայարան"])], n: [] } }
+    { id: "tr1", city: "rome", kind: "r", prices: [60], flat: true, max: 4,
+      en: { t: "Rome airport transfer", d: "Transfer between Rome airport and the city center or the station, in both directions: €60 for 1–4 people.", g: [G("Routes", ["Rome airport ⇄ city center", "Rome airport ⇄ station"])], n: ["€60 for the car, 1–4 people.", "Both directions: from the airport to the city, or from the city to the airport."] },
+      hy: { t: "Տրանսֆեր Հռոմի օդանավակայանից", d: "Տրանսֆեր Հռոմի օդանավակայանից դեպի քաղաքի կենտրոն կամ կայարան և հակառակը՝ 60 եվրո 1–4 անձի համար։", g: [G("Ուղղություններ", ["Հռոմի օդանավակայան ⇄ քաղաքի կենտրոն", "Հռոմի օդանավակայան ⇄ կայարան"])], n: ["60 եվրո՝ մեքենայի համար, 1–4 անձ։", "Երկու ուղղությամբ՝ օդանավակայանից քաղաք կամ քաղաքից օդանավակայան։"] } }
   ];
   // Order of the tours everywhere on the site: Rome, Vatican, Florence, Tuscany day trips, more Tuscany, cooking class, Venice, San Lazzaro, transfers
   var TOUR_ORDER = ["t3", "t7", "t19", "t17", "t1", "t15", "t16", "t9", "t18", "t10", "t11", "t12", "t13", "t14", "t6", "t5", "t4", "t8", "tr1"];
