@@ -1054,6 +1054,8 @@
               t7: "img/vat-street.jpg", t19: "img/vat-square.jpg", t17: "img/vat-aerial.jpg", t8: "img/sl-island.jpg",
               t9: "img/si-duomo.jpg", t18: "img/monteriggioni.jpg", t10: "img/sg-towers.jpg", t11: "img/vo-castle-vines.jpg", t12: "img/pi-tower.jpg", t13: "img/ct-vernazza.jpg", t14: "img/ct-manarola.jpg",
               t15: "img/fl-piazzale.jpg", t16: "img/fiat-front.jpg" };
+  // Photos we only have in a small size: shown framed at their own size over a soft blurred copy, so they stay sharp
+  var SMALL = { tr1: 1 };
   var PIMG = { venice: "img/venice.jpg", florence: "img/fl-duomo-aerial.jpg", cinque: "img/cinque-terre.jpg", chianti: "img/chianti.jpg", rome: "img/rome-7071.jpg" };
   var POS = { t3: "50% 72%", t4: "50% 60%", t7: "50% 50%", t8: "50% 50%", t11: "50% 22%", t2: "50% 55%", t5: "50% 55%", rome: "50% 30%" };
 
@@ -1063,7 +1065,7 @@
 
   window.IT = {
     thumb: thumb,
-    IMG: IMG, PIMG: PIMG, POS: POS,
+    IMG: IMG, PIMG: PIMG, POS: POS, SMALL: SMALL,
     UI: UI, CITY: CITY, PLACES: PLACES, TOURS: TOURS, GUIDES: GUIDES, state: state,
     // Instagram feed for the homepage: the JSON feed address from behold.so (e.g. "https://feeds.behold.so/AbC123"). Empty = show our own photos.
     IG_FEED: "https://feeds.behold.so/6U4JQewC2XuDlVz49SFL",    consent: consent,

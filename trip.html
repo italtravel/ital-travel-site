@@ -81,6 +81,12 @@ main { padding-block: 22px 70px; display: grid; gap: 30px; }
 .gallery .more { position: absolute; right: 12px; bottom: 12px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: .82rem; }
 .gallery .cap { position: absolute; left: 12px; top: 12px; background: rgba(20,32,25,.72); color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: .8rem; backdrop-filter: blur(4px); }
 .gallery.n1 { grid-template-columns: 1fr; grid-template-rows: 420px; }
+/* a photo we only have small: framed at its own size over a soft blurred copy */
+.gallery.small { position: relative; isolation: isolate; background: #2A3A31; }
+.gallery.small img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(26px) brightness(.65); transform: scale(1.15); z-index: -1; }
+.gallery.small button { background: transparent; display: grid; place-items: center; }
+.gallery.small button img { width: auto; height: auto; max-width: min(600px, 92%); max-height: 92%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 30px 56px -26px rgba(0,0,0,.75); }
+.gallery.small button:hover img { transform: none; }
 .gallery.n2 { grid-template-columns: 2fr 1fr; grid-template-rows: 420px; } .gallery.n2 button:first-child { grid-row: auto; }
 .gallery.n3 { grid-template-columns: 2fr 1fr; }
 .gallery.n4 button:last-child { grid-column: span 2; }
@@ -524,7 +530,8 @@ body.bk-open { overflow: hidden; }
     IT.seoTour(x); // title and description with search words, and the address of each language
     pics = (GALLERY[x.id] || [IT.IMG[x.id]]).slice();
     var n = Math.min(pics.length, 5);
-    var gal = '<div class="gallery n' + n + '">' + pics.slice(0, 5).map(function (src, i) {
+    var small = n === 1 && IT.SMALL && IT.SMALL[x.id];
+    var gal = '<div class="gallery n' + n + (small ? " small" : "") + '">' + (small ? '<img class="bg" src="' + esc(pics[0]) + '" alt="" aria-hidden="true">' : "") + pics.slice(0, 5).map(function (src, i) {
       var media = /\.mp4$/.test(src) ? '<video src="' + esc(src) + '" muted autoplay loop playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>'
         : '<img src="' + esc(src) + '" alt="" ' + (i ? 'loading="lazy"' : "") + (i === 0 && (GPOS[x.id] || IT.POS[x.id]) ? ' style="object-position:' + (GPOS[x.id] || IT.POS[x.id]) + '"' : "") + ">";
       return '<button type="button" data-pic="' + i + '" aria-label="' + esc(L.t) + " " + (i + 1) + '">' + media + (cap(src) ? '<span class="cap">' + esc(cap(src)) + "</span>" : "") +

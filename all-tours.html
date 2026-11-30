@@ -57,6 +57,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 /* two photos: the first on the left, the second on the right, fading into each other in the middle */
 .slides .sl.two img.a { right: auto; width: 58%; z-index: 1; -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent); mask-image: linear-gradient(90deg, #000 70%, transparent); }
 .slides .sl.two img.b { left: auto; width: 58%; }
+/* a photo we only have small: a soft blurred copy fills the frame, the sharp photo sits framed at its own size */
+.slides .sl.small img.a { filter: blur(26px) brightness(.62) saturate(1.1); transform: scale(1.15); }
+.slides .sl.small img.fg { inset: auto; left: 53%; top: 63%; width: min(520px, 34%); height: auto; aspect-ratio: 3 / 2; object-fit: cover; transform: translate(-50%, -50%); border-radius: 22px; border: 3px solid rgba(255,255,255,.85); box-shadow: 0 34px 60px -26px rgba(0,0,0,.75); z-index: 1; }
+@media (max-width: 760px) { .slides .sl.small img.fg { display: none; } .slides .sl.small img.a { filter: none; transform: none; } }
 @media (max-width: 640px) {
   .slides .sl.two img.a { width: 100%; height: 56%; bottom: auto; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   .slides .sl.two img.b { width: 100%; height: 56%; top: auto; }
@@ -1095,14 +1099,14 @@ body.bk-open { overflow: hidden; }
     { grp: "tuscanyPriv", img: "img/si-duomo.jpg", pos: "50% 52%", desc: function () { return GROUPS.tuscanyPriv[IT.state.lang === "hy" ? "dhy" : "den"]; }, n: function () { return GROUPS.tuscanyPriv.ids.length; }, act: "group:tuscanyPriv", link: "seeTours" },
     { key: "sv4", img: "img/tu-wine-table.jpg", pos: "50% 55%", desc: function () { var x = byId("t6"); return x ? IT.L(x).d : ""; }, n: function () { return IT.TOURS.filter(function (x) { return inCity(x, "tuscany"); }).length; }, act: "city:tuscany", link: "seeTuscany" },
     { key: "sv5", img: "img/hero-cooking-1680.jpg", ring: "img/cooking-1680-s.jpg", pos: "50% 55%", desc: function () { var x = byId("t5"); return x ? IT.L(x).d : ""; }, act: "tour:t5", link: "seeClass" },
-    { key: "sv3", img: "img/transfer.jpg", pos: "50% 62%", desc: function () { var x = byId("tr1"); return x ? IT.L(x).d : ""; }, act: "tour:tr1", link: "seeTransfer" }
+    { key: "sv3", img: "img/transfer.jpg", pos: "50% 62%", small: true, desc: function () { var x = byId("tr1"); return x ? IT.L(x).d : ""; }, act: "tour:tr1", link: "seeTransfer" }
   ];
   // The site opens on the Colosseum slide (first in the list), then the slides turn every 3 seconds in the order above
   var N = CATS.length, cur = 0, timer = null, STEP = 360 / N;
   // Each slide is one photo, or two photos side by side that blend in the middle
   CATS.forEach(function (p, i) {
-    var sl = document.createElement("div"); sl.className = "sl" + (p.img2 ? " two" : "") + (i === 0 ? " on first" : "");
-    [[p.img, p.pos, "a"], p.img2 ? [p.img2, p.pos2, "b"] : null].forEach(function (s) {
+    var sl = document.createElement("div"); sl.className = "sl" + (p.img2 ? " two" : "") + (p.small ? " small" : "") + (i === 0 ? " on first" : "");
+    [[p.img, p.pos, "a"], p.img2 ? [p.img2, p.pos2, "b"] : p.small ? [p.img, p.pos, "fg"] : null].forEach(function (s) {
       if (!s) return;
       var im = document.createElement("img"); im.alt = ""; im.className = s[2]; im.style.objectPosition = s[1];
       if (i === 0) im.src = s[0]; else im.dataset.src = s[0];
