@@ -1000,6 +1000,15 @@
 
   document.addEventListener("click", function (e) {
     var el;
+    // Any WhatsApp link without its own message gets one that says which page it came from
+    if ((el = e.target.closest('a[href^="' + WA + '"]')) && (el.dataset.waAuto || !/[?&]text=/.test(el.href))) {
+      el.dataset.waAuto = 1;
+      var h1 = document.querySelector("h1"), pg = ((h1 && h1.textContent) || document.title.split(/ [|—–-] /)[0] || "").replace(/\s+/g, " ").trim();
+      var msg = state.lang === "hy"
+        ? "Բարև Ձեզ։ Գրում եմ italtravel.am կայքից" + (pg ? " (" + pg + ")" : "") + "։ Ուզում եմ հարցնել՝ "
+        : "Hello! I'm writing from italtravel.am" + (pg ? " (" + pg + ")" : "") + ". I'd like to ask about: ";
+      el.href = WA + "?text=" + encodeURIComponent(msg);
+    }
     if ((el = e.target.closest("[data-lang]"))) {
       state.lang = el.dataset.lang;
       try { localStorage.setItem("ital-lang", state.lang); } catch (err) {}
