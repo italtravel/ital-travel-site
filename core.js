@@ -726,6 +726,9 @@
   try { var s = localStorage.getItem("ital-lang"); if (s === "hy" || s === "en") state.lang = s; } catch (e) {}
   // ?lang=en / ?lang=hy in the address wins, so each language has its own address that Google can show
   (function () { var q = new URLSearchParams(location.search).get("lang"); if (q === "hy" || q === "en") { state.lang = q; try { localStorage.setItem("ital-lang", q); } catch (e) {} } })();
+  // an English page (en.html, en-faq.html…) is always English
+  var PAGE_LANG = document.documentElement.getAttribute("data-page-lang");
+  if (PAGE_LANG === "en") { state.lang = "en"; try { localStorage.setItem("ital-lang", "en"); } catch (e) {} }
 
   /* ---- Search engines: each language has its own address (Armenian = no ?lang, English = ?lang=en).
      seo({ title, desc }) sets the page title, description, share texts, the canonical address and the
@@ -781,12 +784,42 @@
     q.delete("id"); q.delete("p"); var r = q.toString();
     location.replace("/" + s + (r ? "?" + r : "") + location.hash);
   })();
+  /* English pages have their own files and addresses: en.html (/en) for the home page and en-<slug>.html (/en-florence-tours…)
+     for every other page, marked <html data-page-lang="en"> (made by tools/build-pages.ps1). Old ?lang=en addresses go there. */
+  var VIEW_PAGES = ["top-tours", "all-tours", "rome-tours", "vatican-tours", "florence-tours", "tuscany-tours", "venice-tours", "group-tours", "private-tours", "private-tours-tuscany"];
+  var EN_OK = { "/": 1 }; Object.keys(SLUG).forEach(function (k) { EN_OK["/" + SLUG[k]] = 1; }); VIEW_PAGES.forEach(function (s) { EN_OK["/" + s] = 1; });
+  // the Armenian address of this page: "/", "/faq", "/rome-tours"…
+  function basePath() {
+    var p = location.pathname.replace(/\.html$/, "").replace(/\/index$/, "/");
+    return p === "/en" ? "/" : p.replace(/^\/en-/, "/");
+  }
+  function langPath(path, lang) { return lang === "en" && EN_OK[path] ? (path === "/" ? "/en" : "/en-" + path.slice(1)) : path; }
+  // A link to one of our pages, in the given language: "faq" → "/en-faq", "./?city=rome#tours" → "/en?city=rome#tours", "/en-faq" → "/faq".
+  // A ?lang= in the link wins. Without lang, only links with ?lang= are changed (enHref).
+  function langHref(h, lang) {
+    var m = /^(\.\/|\/)?([a-z0-9-]*?)(?:\.html)?(?:\?([^#]*))?(#.*)?$/.exec(h || ""); if (!m || (!m[1] && !m[2])) return h;
+    var name = m[2], isEn = name === "en" || name.indexOf("en-") === 0;
+    var b = !name || name === "index" || name === "en" ? "/" : "/" + name.replace(/^en-/, "");
+    if (!EN_OK[b]) return h;
+    var q = new URLSearchParams(m[3] || ""), ql = q.get("lang");
+    if (ql === "en" || ql === "hy") lang = ql; else if (!lang) return h;
+    if (lang === "hy" && !isEn && !ql) return h;
+    q.delete("lang"); var s = q.toString();
+    return langPath(b, lang) + (s ? "?" + s : "") + (m[4] || "");
+  }
+  function enHref(h) { return langHref(h); }
+  (function () {
+    if (PAGE_LANG || new URLSearchParams(location.search).has("notrack") || state.lang !== "en" || !EN_OK[basePath()]) return;
+    var q = new URLSearchParams(location.search); q.delete("lang"); var r = q.toString();
+    location.replace(langPath(basePath(), "en") + (r ? "?" + r : "") + location.hash);
+  })();
   function pageUrl(lang) {
-    var p = qp("p"), id = qp("id"), onHome = /\/(index\.html)?$/.test(location.pathname) || document.documentElement.hasAttribute("data-city"), slug = onHome ? "" : slugOf(p, id);
+    var p = qp("p"), id = qp("id"), onHome = basePath() === "/" || document.documentElement.hasAttribute("data-city"), slug = onHome ? "" : slugOf(p, id);
     var q = new URLSearchParams(location.search), o = new URLSearchParams();
     if (!slug) SEO_KEEP.forEach(function (k) { if (q.get(k)) o.set(k, q.get(k)); });
-    if (lang === "en") o.set("lang", "en");
-    var path = slug ? "/" + slug : location.pathname.replace(/\/index\.html$/, "/"), s = o.toString().replace(/%2C/g, ",");
+    var base = slug ? "/" + slug : basePath();
+    if (lang === "en" && !EN_OK[base]) o.set("lang", "en");
+    var path = langPath(base, lang), s = o.toString().replace(/%2C/g, ",");
     return location.origin + path + (s ? "?" + s : "");
   }
   function headTag(sel, make) { var el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; }
@@ -806,7 +839,11 @@
   }
   // After switching language, the address changes too (English adds ?lang=en), so links shared or bookmarked keep the language
   function langToUrl() {
-    try { var u = new URL(location.href); if (state.lang === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+    try {
+      var u = new URL(location.href), b = basePath(); u.searchParams.delete("lang");
+      if (state.lang === "en" && !EN_OK[b]) u.searchParams.set("lang", "en");
+      history.replaceState(history.state, "", (EN_OK[b] ? langPath(b, state.lang) : u.pathname) + u.search + u.hash);
+    } catch (e) {}
   }
   // Home page titles and descriptions with the words people search for (Armenian: "Իտալիա տուր", "հայախոս էքսկուրսավար"…)
   var SEO_HOME = {
@@ -1078,7 +1115,7 @@
     UI: UI, CITY: CITY, PLACES: PLACES, TOURS: TOURS, GUIDES: GUIDES, state: state,
     // Instagram feed for the homepage: the JSON feed address from behold.so (e.g. "https://feeds.behold.so/AbC123"). Empty = show our own photos.
     IG_FEED: "https://feeds.behold.so/6U4JQewC2XuDlVz49SFL",    consent: consent,
-    seo: seo, seoTour: seoTour, SEO_HOME: SEO_HOME, pageUrl: pageUrl, SLUG: SLUG, slugOf: slugOf, qp: qp, hist: hist,
+    seo: seo, seoTour: seoTour, SEO_HOME: SEO_HOME, pageUrl: pageUrl, SLUG: SLUG, slugOf: slugOf, enHref: enHref, langHref: langHref, langPath: langPath, qp: qp, hist: hist,
     t: t, esc: esc, money: money, eur: eur, priceInfo: priceInfo, priceFor: priceFor, tourPrice: tourPrice, fromPrice: fromPrice, kindLabel: kindLabel, cityLabel: cityLabel, count: count, setAdults: setAdults, TAGS: TAGS, INCL: INCL, tipGroups: tipGroups, LONG: LONG, MAP: MAP, LANGS: LANGS, langLabel: langLabel, ICON: ICON, highlights: highlights, WA: WA, COMPANY: COMPANY,
     L: function (x) { return x[state.lang]; },
     init: function (templates) { tpl = templates || {}; renderAll(); }

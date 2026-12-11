@@ -1,1 +1,527 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Ital Travel</title><meta name="robots" content="noindex"><link rel="canonical" href="https://italtravel.am/trip.html"><script>location.replace("/trip.html"+location.search+location.hash);</script><meta http-equiv="refresh" content="0; url=/trip.html"></head><body><a href="/trip.html">Ital Travel</a></body></html>
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ital Travel</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:site_name" content="Ital Travel">
+<meta property="og:title" content="Ital Travel · տուրեր իտալիայում">
+<meta property="og:description" content="Cultural and gastro tours in Italy, led by Armenian-speaking guides.">
+<meta property="og:image" content="https://italtravel.am/img/share.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="description" content="Tours in Italy with Armenian-speaking guides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&family=Noto+Serif+Armenian:wght@500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<style>
+/* Tour page: Riviera palette. Gallery first, then the story and itinerary beside a sticky price & booking card. */
+:root {
+  color-scheme: light;
+  --sand: #FAFAF6; --white: #FFFFFF; --ink: #142019; --muted: #56625B; --line: #E2E6DF;
+  --sea: #009246; --sea-d: #005A2B; --mint: #DCF1E4; --coral: #CD212A;
+  --display: "Noto Serif Armenian", Georgia, serif;
+  --body: "Outfit", "Noto Sans Armenian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --num: "Playfair Display", "Noto Serif Armenian", Georgia, serif;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--sand); color: var(--ink); font-family: var(--body); font-size: .98rem; line-height: 1.6; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; line-height: 1.12; text-wrap: balance; }
+html[lang="hy"] h1, html[lang="hy"] h2, html[lang="hy"] h3 { font-weight: 600; line-height: 1.25; }
+p { margin: 0; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.tricolore { height: 5px; background: linear-gradient(90deg, #009246 0 33.34%, #FFFFFF 0 66.67%, #CD212A 0); }
+.top { background: rgba(250,250,246,.96); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 14px; min-height: 62px; }
+.logo { margin-right: auto; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.logo i { width: 28px; height: 20px; border-radius: 3px; background: linear-gradient(90deg, #009246 0 33.34%, #FFFFFF 0 66.67%, #CD212A 0); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.logo b { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-size: 1.3rem; }
+.back { text-decoration: none; font-weight: 600; font-size: .9rem; color: var(--muted); }
+.back:hover { color: var(--ink); }
+@media (max-width: 560px) { .back { display: none; } }
+.lang { display: flex; padding: 3px; background: var(--white); border-radius: 999px; box-shadow: 0 4px 12px -8px rgba(20,32,25,.4); }
+.lang button { border: 0; background: transparent; border-radius: 999px; padding: 4px 12px; min-height: 32px; font-weight: 700; font-size: .82rem; color: var(--sea); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--sea); color: var(--white); }
+.cur button { padding: 4px 10px; font-family: "Noto Sans Armenian", "Outfit", sans-serif; }
+@media (max-width: 420px) { .top .wrap { gap: 8px; } .lang button { padding: 4px 9px; } .cur button { padding: 4px 8px; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 10px 22px; border-radius: 999px; border: 2px solid transparent; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform .2s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn-coral { background: var(--coral); color: var(--white); box-shadow: 0 12px 24px -12px rgba(205,33,42,.8); }
+.btn-line { background: var(--white); border-color: var(--line); color: var(--ink); }
+.btn-wa { background: #1E9E57; color: var(--white); }
+.btn svg { width: 18px; height: 18px; }
+
+main { padding-block: 22px 70px; display: grid; gap: 30px; }
+.crumbs { font-size: .84rem; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
+.crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--ink); }
+.head { display: grid; gap: 10px; }
+.head .kind { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--coral); }
+.head h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.1rem); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.facts span { background: var(--white); border-radius: 999px; padding: 5px 13px; font-size: .86rem; font-weight: 600; box-shadow: 0 6px 16px -12px rgba(16,42,58,.5); }
+
+/* Gallery: one big picture and up to four smaller ones; all open a full-screen viewer */
+.gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 10px; border-radius: 24px; overflow: hidden; }
+.gallery button { position: relative; padding: 0; border: 0; cursor: zoom-in; overflow: hidden; background: var(--mint); min-width: 0; }
+.gallery button:first-child { grid-row: span 2; }
+.gallery img, .gallery video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.gallery .play { position: absolute; right: 12px; top: 12px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.9); color: var(--ink); font-size: .8rem; padding-left: 2px; }
+.gallery button:hover img { transform: scale(1.05); }
+.gallery .more { position: absolute; right: 12px; bottom: 12px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: .82rem; }
+.gallery .cap { position: absolute; left: 12px; top: 12px; background: rgba(20,32,25,.72); color: #fff; border-radius: 999px; padding: 5px 12px; font-weight: 700; font-size: .8rem; backdrop-filter: blur(4px); }
+.gallery.n1 { grid-template-columns: 1fr; grid-template-rows: 420px; }
+.gallery.n2 { grid-template-columns: 2fr 1fr; grid-template-rows: 420px; } .gallery.n2 button:first-child { grid-row: auto; }
+.gallery.n3 { grid-template-columns: 2fr 1fr; }
+.gallery.n4 button:last-child { grid-column: span 2; }
+@media (max-width: 760px) {
+  .gallery, .gallery.n2, .gallery.n3 { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 120px; }
+  .gallery button:first-child { grid-column: span 2; grid-row: auto; }
+  .gallery button:nth-child(n+4) { display: none; }
+  .gallery.n1 { grid-template-columns: 1fr; grid-template-rows: 260px; } .gallery.n1 button:first-child { grid-column: auto; }
+  .gallery.n2 { grid-template-rows: 240px; } .gallery.n2 button:first-child { grid-column: auto; }
+}
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+.card { background: var(--white); border-radius: 22px; padding: clamp(18px, 3vw, 28px); display: grid; gap: 14px; min-width: 0; }
+.card h2 { font-size: 1.45rem; }
+.lead { font-size: 1.08rem; color: var(--muted); }
+.itin { display: grid; gap: 14px; }
+.itin h3 { font-family: var(--body); font-weight: 800; font-size: .86rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sea); }
+.stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+.stops li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; padding: 9px 0; position: relative; }
+.stops li::before { content: counter(s); width: 30px; height: 30px; border-radius: 50%; background: var(--mint); color: var(--sea-d); display: grid; place-items: center; font-weight: 800; font-size: .82rem; position: relative; z-index: 1; }
+.stops li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 39px; bottom: -9px; width: 2px; background: var(--mint); }
+.notes { display: grid; gap: 8px; }
+.notes p { background: #FFF6E2; border-radius: 12px; padding: 10px 14px; font-size: .93rem; }
+.side { position: sticky; top: 84px; display: grid; gap: 14px; }
+@media (max-width: 900px) { .side { position: static; } }
+.price .row { display: flex; justify-content: space-between; gap: 10px; padding: 5px 10px; border-radius: 10px; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.price .row.on { background: var(--mint); font-weight: 700; }
+.price .tot { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--sea); color: var(--white); }
+.price .tot b { font-family: var(--num); font-variant-numeric: lining-nums tabular-nums; font-size: 1.7rem; }
+.stepper { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--sand); border-radius: 14px; padding: 8px 8px 8px 14px; }
+.stepper span { font-weight: 600; font-size: .9rem; } .stepper small { display: block; font-weight: 500; color: var(--muted); font-size: .78rem; }
+.stepper .ctl { display: flex; align-items: center; gap: 8px; }
+.stepper button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--white); font-size: 1.2rem; font-weight: 700; cursor: pointer; }
+.stepper output { min-width: 2ch; text-align: center; font-family: var(--num); font-variant-numeric: lining-nums; font-size: 1.4rem; font-weight: 700; }
+.onreq { font-weight: 700; color: var(--coral); }
+.side .btn { width: 100%; }
+/* Large groups box: the same red as the old home-page section */
+.side .grp { background: var(--coral); color: var(--white); border-color: transparent; display: grid; gap: 12px; }
+.side .grp p { color: var(--white); opacity: .92; font-size: .95rem; }
+.side .grp .perks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .92rem; font-weight: 600; }
+.side .grp .perks li::before { content: "✓ "; }
+.small { font-size: .84rem; color: var(--muted); }
+
+.long { min-height: 150px; align-content: start; gap: 12px; }
+.long p { font-size: 1.02rem; line-height: 1.7; color: var(--ink); }
+.long-h { font-size: 1.2rem; line-height: 1.35; color: var(--sea-d); }
+.long-more { display: grid; gap: 12px; animation: lmIn .35s var(--ease); }
+@keyframes lmIn { from { opacity: 0; transform: translateY(-6px); } }
+.read-more { justify-self: start; border: 0; background: var(--mint); color: var(--sea-d); font-weight: 700; font-size: .92rem; padding: 8px 16px; border-radius: 999px; cursor: pointer; }
+.read-more:hover { background: #C6E8D2; }
+.long { min-height: 0; }
+.fl { display: inline-block; width: 22px; height: 15px; margin-left: 6px; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.1); }
+.fl-am { background: linear-gradient(#D90012 0 33.34%, #0033A0 0 66.67%, #F2A800 0); }
+.fl-it { background: linear-gradient(90deg, #009246 0 33.34%, #FFFFFF 0 66.67%, #CD212A 0); }
+/* Route map */
+.map { height: clamp(280px, 42vw, 420px); border-radius: 18px; overflow: hidden; z-index: 0; background: var(--mint); }
+.pin { background: none; border: 0; }
+.pin span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #009246; color: #fff; font: 800 .8rem/1 var(--body); border: 2.5px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+.pin.g2 span { background: #CD212A; }
+.pin.dest span, .pin.start span { width: 18px; height: 18px; border-width: 3px; }
+.pin.start span { background: #CD212A; }
+.leaflet-tooltip.pin-label { background: rgba(255,255,255,.95); border: 0; border-radius: 999px; padding: 2px 9px; font: 700 .74rem/1.4 var(--body); color: var(--ink); box-shadow: 0 3px 10px -4px rgba(0,0,0,.4); }
+.leaflet-tooltip.pin-label::before { display: none; }
+.leaflet-tooltip.pin-label.start { background: #CD212A; color: #fff; }
+.pin.dim, .leaflet-tooltip.pin-label.dim { opacity: .22 !important; }
+.stops li[data-route] { cursor: pointer; border-radius: 10px; }
+.stops.routes li::after { display: none; } /* Tuscany: separate routes, not one path, so no connecting line */
+.stops li[data-route]:hover span { color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+.stops li[data-route].on span { color: var(--sea); font-weight: 700; }
+.leaflet-popup-content { font-family: var(--body); font-size: .9rem; margin: 10px 14px; }
+.stops li[data-stop] { cursor: pointer; border-radius: 10px; }
+.stops li[data-stop]:hover span { color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+.stops.g2 li::before { background: #FBE3E4; color: var(--coral); }
+.stops.g2 li:not(:last-child)::after { background: #FBE3E4; }
+.hl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .hl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .hl { grid-template-columns: 1fr; } }
+.hl > div { display: flex; gap: 12px; align-items: center; background: var(--white); border-radius: 18px; padding: 14px 16px; min-width: 0; }
+.hl svg { width: 44px; height: 44px; flex: none; padding: 9px; border-radius: 50%; background: var(--mint); color: var(--sea-d); }
+.hl .hl-cancel svg { background: var(--sea); color: var(--white); }
+.hl .hl-nopick svg { background: #ECEEEA; color: #8A948E; }
+.hl b { display: block; font-size: .95rem; line-height: 1.3; }
+.hl small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.35; }
+.xtra { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 8px 14px; border-radius: 12px; background: var(--mint); font-size: .86rem; font-weight: 600; }
+.xtra b { font-family: var(--num); font-variant-numeric: lining-nums tabular-nums; font-size: 1.2rem; }
+.ie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; }
+.ie-grid h3 { font-family: var(--body); font-weight: 800; font-size: .86rem; letter-spacing: .08em; text-transform: uppercase; color: var(--sea); margin-bottom: 8px; }
+.ie { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ie li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; }
+.ie li::before { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+.ie.yes li::before { content: "✓"; background: var(--mint); color: var(--sea-d); }
+.ie.no li::before { content: "✕"; background: #FBE3E4; color: var(--coral); }
+.others h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.ogrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.ocard { position: relative; display: block; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--white); isolation: isolate; }
+.ocard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s var(--ease); }
+.ocard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 40%, rgba(8,30,18,.85)); }
+.ocard:hover img { transform: scale(1.07); }
+.ocard span { position: absolute; left: 14px; right: 14px; bottom: 12px; display: grid; }
+.ocard small { font-size: .7rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #BFE6CD; }
+.ocard b { font-family: var(--display); font-weight: 400; font-size: 1.15rem; line-height: 1.2; }
+.notfound { text-align: center; padding: 60px 0; display: grid; gap: 14px; justify-items: center; }
+
+/* Full-screen photo viewer */
+.viewer { position: fixed; inset: 0; z-index: 100; background: rgba(8,16,12,.94); display: grid; grid-template-columns: 64px minmax(0, 1fr) 64px; align-items: center; padding: calc(16px + env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) calc(16px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); }
+.viewer img, .viewer video { max-width: 100%; max-height: calc(100vh - 90px); margin: 0 auto; display: block; border-radius: 12px; }
+.viewer [hidden] { display: none; }
+.viewer button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 1.4rem; cursor: pointer; justify-self: center; }
+.viewer button:hover { background: rgba(255,255,255,.26); }
+.viewer .x { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); right: max(14px, env(safe-area-inset-right, 0px)); }
+.viewer .count { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); color: #DDE6E0; font-size: .86rem; font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.2.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+</svg>
+<div class="tricolore"></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Ital Travel"><b>Ital<span>·</span>Travel</b><i></i><small>տուրեր իտալիայում</small></a>
+  <a class="back" href="./#tours" id="back"></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="hy" aria-pressed="true">ՀԱՅ</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <div class="lang cur" role="group" aria-label="Currency"><button type="button" data-cur="EUR" aria-pressed="true" title="Euro">€</button><button type="button" data-cur="AMD" aria-pressed="false" title="Armenian dram">֏</button><button type="button" data-cur="USD" aria-pressed="false" title="US dollar">$</button></div>
+</div></header>
+
+<main class="wrap" id="page"></main>
+
+<footer class="site-foot" id="site-foot"></footer><span id="foot-home" hidden></span>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Photos">
+  <button type="button" id="v-prev" aria-label="Previous">←</button>
+  <img id="v-img" alt="">
+  <video id="v-vid" controls playsinline loop hidden></video>
+  <button type="button" id="v-next" aria-label="Next">→</button>
+  <button type="button" class="x" id="v-close" aria-label="Close">✕</button>
+  <span class="count" id="v-count"></span>
+</div>
+
+<script src="core.js"></script>
+<script>
+(function () {
+  var esc = IT.esc;
+  // Pictures per tour (first one is the big one). Add more files to img/ or video/ and list them here.
+  var GALLERY = {
+    t1: ["img/fl-duomo-sunset.jpg", "video/florence-tour.mp4", "img/fl-group-duomo-night.jpg", "img/fl-group-selfie.jpg", "img/fl-group-dinner.jpg", "img/fl-group-signoria.webp", "img/fl-group-street.webp", "img/fl-duomo-aerial.jpg", "img/fl-hills-view.jpg"],
+    t2: ["video/sunset-h.jpg", "video/pontevecchio.jpg", "video/uffizi.jpg"],
+    t5: ["img/cooking.webp", "img/cook-group.jpg", "img/cook-pasta.jpg", "img/cook-1.jpg", "img/cook-3.jpg", "img/cook-ravioli.webp", "img/cook-2.jpg"],
+    t6: ["img/tu-villa-vineyards.jpg", "img/sg-towers.jpg", "img/pi-tower.jpg", "img/tu-town-sunset.jpg", "img/tu-cypress-road.jpg", "img/tu-wine-table.jpg", "img/tu-vineyard-group.jpg",
+         "img/tu-hilltop-town.webp", "img/tu-tasting-room.jpg", "img/tu-wine-cellar.webp", "img/tu-grapes.webp", "img/tu-hills.jpg",
+         "img/chianti.jpg", "img/tu-minivans.jpg"],
+    t3: ["img/rome-7071.jpg", "img/rome-trevi.jpg", "img/rome-forum.jpg", "img/rome-7072.jpg", "img/rome-7073.jpg"],
+    t15: ["img/fl-piazzale.jpg", "img/fl-san-miniato.jpg", "img/sg-towers.jpg", "img/our-cars.jpg", "img/tu-wine-table.jpg"],
+    t16: ["img/fiat-front.jpg", "video/fiat500.mp4", "img/fiat-duomo.jpg", "img/fiat-view.jpg", "img/fiat-michelangelo.jpg", "img/fiat-hills.jpg"],
+    t9: ["img/si-duomo.jpg", "img/si-city.jpg", "img/sg-towers.jpg", "img/tu-wine-table.jpg", "img/tu-vineyard-group.jpg", "img/chianti.jpg", "img/tu-minivans.jpg"],
+    t18: ["img/monteriggioni.jpg", "img/sg-towers.jpg", "img/chianti.jpg", "img/tu-vineyard-group.jpg", "img/tu-wine-table.jpg", "img/tu-tasting-room.jpg", "img/tu-minivans.jpg"],
+    t10: ["img/sg-towers.jpg", "img/tu-villa-vineyards.jpg", "img/tu-tasting-room.jpg", "img/tu-grapes.webp", "img/tu-minivans.jpg"],
+    t11: ["img/vo-castle-vines.jpg", "img/tu-town-sunset.jpg", "img/tu-hilltop-town.webp", "img/tu-cypress-road.jpg", "img/tu-hills.jpg", "img/tu-wine-cellar.webp", "img/tu-minivans.jpg"],
+    t12: ["img/pi-tower.jpg", "img/lu-piazza.jpg", "img/lu-tower.jpg", "img/pisa.jpg", "img/tu-minivans.jpg"],
+    t13: ["img/ct-vernazza.jpg", "img/ct-manarola.jpg", "img/pi-tower.jpg", "img/ct-riomaggiore.jpg", "img/ct-monterosso.jpg", "img/cinque-terre.jpg", "img/tu-minivans.jpg"],
+    t14: ["img/ct-manarola.jpg", "img/ct-monterosso.jpg", "img/ct-riomaggiore.jpg", "img/ct-vernazza.jpg", "img/cinque-terre.jpg", "img/tu-minivans.jpg"],
+    t17: ["img/vat-aerial.jpg", "img/rome-7071.jpg", "img/rome-trevi.jpg", "img/vat-square.jpg", "img/rome-forum.jpg", "img/vat-street.jpg"],
+    t19: ["img/vat-square.jpg", "img/vat-street.jpg", "img/vat-aerial.jpg"],
+    t7: ["img/vat-street.jpg", "img/vat-aerial.jpg", "img/vat-square.jpg"],
+    t4: ["img/ve-rialto.jpg", "img/ve-canal.jpg", "img/ve-salute.jpg", "img/venice.jpg"],
+    t8: ["img/sl-island.jpg", "img/sl-cloister.jpg", "img/sl-church.jpg"],
+    tr1: ["img/transfer.jpg"]
+  };
+  // Names shown on photos (on the picture and in the photo viewer): [English, Armenian]. Photos not listed have no name.
+  var CAPS = {
+    // Florence
+    "img/fl-duomo-sunset.jpg": ["Florence", "Ֆլորենցիա"], "img/fl-group-street.webp": ["Florence", "Ֆլորենցիա"],
+    "img/fl-group-signoria.webp": ["Piazza della Signoria", "Սինյորիայի հրապարակ"], "img/fl-hills-view.jpg": ["Florence", "Ֆլորենցիա"],
+    "img/fl-san-miniato.jpg": ["San Miniato al Monte", "Սան Մինիատո ալ Մոնտե"], "img/fl-piazzale.jpg": ["Piazzale Michelangelo", "Միքելանջելոյի հրապարակ"],
+    "img/fl-duomo-aerial.jpg": ["Florence Cathedral", "Ֆլորենցիայի տաճար"],
+    "video/florence-tour.mp4": ["Our tour in Florence", "Մեր տուրը Ֆլորենցիայում"], "img/fl-group-duomo-night.jpg": ["Florence Cathedral", "Ֆլորենցիայի տաճար"],
+    "img/fl-group-selfie.jpg": ["Florence Cathedral", "Ֆլորենցիայի տաճար"], "img/fl-group-dinner.jpg": ["An evening in Florence", "Երեկո Ֆլորենցիայում"],
+    "img/cook-1.jpg": ["Florence", "Ֆլորենցիա"], "img/cook-2.jpg": ["Florence", "Ֆլորենցիա"], "img/cook-3.jpg": ["Florence", "Ֆլորենցիա"], "img/cook-group.jpg": ["Florence", "Ֆլորենցիա"], "img/cook-pasta.jpg": ["Florence", "Ֆլորենցիա"],
+    "img/cook-ravioli.webp": ["Florence", "Ֆլորենցիա"], "img/cooking.webp": ["Florence", "Ֆլորենցիա"],
+    "img/fiat-front.jpg": ["Florence", "Ֆլորենցիա"], "img/fiat-view.jpg": ["Florence", "Ֆլորենցիա"], "img/fiat-duomo.jpg": ["Florence Cathedral", "Ֆլորենցիայի տաճար"],
+    "img/fiat-michelangelo.jpg": ["Piazzale Michelangelo", "Միքելանջելոյի հրապարակ"], "img/fiat-hills.jpg": ["Florentine hills", "Ֆլորենտինյան բլուրներ"],
+    // Tuscany
+    "img/si-duomo.jpg": ["Siena", "Սիենա"], "img/si-city.jpg": ["Siena", "Սիենա"], "img/sg-towers.jpg": ["San Gimignano", "Սան Ջիմինյանո"], "img/monteriggioni.jpg": ["Monteriggioni", "Մոնտերիջոնի"],
+    "img/tu-town-sunset.jpg": ["Montepulciano", "Մոնտեպուլչանո"], "img/tu-hilltop-town.webp": ["Montepulciano", "Մոնտեպուլչանո"],
+    "img/vo-castle-vines.jpg": ["Val d'Orcia", "Վալ դ'Օրչա"], "img/chianti.jpg": ["Chianti", "Կյանտի"],
+    "img/tu-cypress-road.jpg": ["Tuscany", "Տոսկանա"], "img/tu-hills.jpg": ["Tuscany", "Տոսկանա"], "img/tu-villa-vineyards.jpg": ["Tuscany", "Տոսկանա"],
+    "img/tu-vineyard-group.jpg": ["Tuscany", "Տոսկանա"], "img/tu-wine-table.jpg": ["Tuscany", "Տոսկանա"], "img/tu-tasting-room.jpg": ["Tuscany", "Տոսկանա"], "img/tu-minivans.jpg": ["Our minivans", "Մեր մինիվենները"],
+    "img/tu-wine-cellar.webp": ["Tuscany", "Տոսկանա"], "img/tu-grapes.webp": ["Tuscany", "Տոսկանա"],
+    "img/pi-tower.jpg": ["Pisa", "Պիզա"], "img/pisa.jpg": ["Pisa", "Պիզա"], "img/lu-piazza.jpg": ["Lucca", "Լուկկա"], "img/lu-tower.jpg": ["Lucca", "Լուկկա"],
+    "img/ct-manarola.jpg": ["Manarola", "Մանարոլա"], "img/ct-monterosso.jpg": ["Monterosso al Mare", "Մոնտերոսսո ալ Մարե"],
+    "img/ct-riomaggiore.jpg": ["Riomaggiore", "Ռիոմաջորե"], "img/ct-vernazza.jpg": ["Vernazza", "Վերնացցա"], "img/cinque-terre.jpg": ["Cinque Terre", "Չինկվե Տերե"],
+    // Rome and the Vatican
+    "img/transfer.jpg": ["Rome", "Հռոմ"], "img/rome-7071.jpg": ["Colosseum", "Կոլիզեում"],
+    "img/rome-trevi.jpg": ["Trevi Fountain", "Տրևիի շատրվան"], "img/rome-forum.jpg": ["Roman Forum", "Հռոմեական ֆորում"],
+    "img/rome-7072.jpg": ["Trajan's Markets", "Տրայանոսի շուկաներ"], "img/rome-7073.jpg": ["Trajan's Column", "Տրայանոսի սյուն"],
+    "img/vat-street.jpg": ["Vatican", "Վատիկան"], "img/vat-square.jpg": ["St Peter's Square", "Սուրբ Պետրոսի հրապարակ"], "img/vat-aerial.jpg": ["St Peter's Basilica", "Սուրբ Պետրոսի տաճար"],
+    // Venice
+    "img/venice.jpg": ["Venice", "Վենետիկ"], "img/ve-canal.jpg": ["Venice", "Վենետիկ"], "img/ve-rialto.jpg": ["Rialto Bridge", "Ռիալտոյի կամուրջ"],
+    "img/ve-salute.jpg": ["Santa Maria della Salute", "Սանտա Մարիա դելլա Սալուտե"],
+    "img/sl-island.jpg": ["San Lazzaro", "Սուրբ Ղազար"], "img/sl-cloister.jpg": ["San Lazzaro", "Սուրբ Ղազար"], "img/sl-church.jpg": ["San Lazzaro", "Սուրբ Ղազար"]
+  };
+  function cap(src) { var c = CAPS[src]; return c ? c[IT.state.lang === "hy" ? 1 : 0] : ""; }
+  // Where to centre the big first picture, when it isn't the same as the homepage card picture (IT.POS)
+  var GPOS = { t3: "50% 72%", t7: "50% 45%", t4: "50% 60%", t11: "50% 22%", t12: "50% 50%", t9: "50% 45%" };
+  var S = {
+    en: { back: "← All tours", home: "Back to the website", tours: "Tours", dur: "Duration", hrs: "hours", photos: "{n} photos", about: "About this tour", plan: "Route", notes: "Good to know",
+      price: "Price", adults: "Adults (14+)", kidsFree: "Children under 14 go free", total: "Total for {n} adults", onReq: "Price on request", onReqP: "Tell us your dates and group size and we'll send you the price.",
+      book: "Book this tour", ask: "Ask on WhatsApp", payDay: "Pay in cash or by bank transfer.", others: "Other tours", notFound: "We couldn't find this tour.", seeAll: "See all tours",
+      waMsg: "Hello! I'm interested in: {t}", withX: "With the extra destinations", readMore: "Read more ↓", readLess: "Show less ↑", incH: "What's included", inc: "Included", exc: "Not included", more: "More about the tour" },
+    hy: { back: "← Բոլոր տուրերը", home: "Վերադառնալ կայք", tours: "Տուրեր", dur: "Տևողությունը", hrs: "ժամ", photos: "{n} լուսանկար", about: "Տուրի մասին", plan: "Երթուղի", notes: "Լավ է իմանալ",
+      price: "Գինը", adults: "Մեծահասակներ (14+)", kidsFree: "Մինչև 14 տարեկան երեխաները՝ անվճար", total: "Ընդամենը {n} մեծահասակի համար", onReq: "Գինը՝ հարցման դեպքում", onReqP: "Գրեք մեզ ձեր ամսաթվերը և խմբի չափը, և մենք կուղարկենք գինը։",
+      book: "Ամրագրել այս տուրը", ask: "Հարցնել WhatsApp-ով", payDay: "Վճարումը՝ կանխիկ կամ բանկային փոխանցումով։", others: "Այլ տուրեր", notFound: "Այս տուրը չգտնվեց։", seeAll: "Դիտել բոլոր տուրերը",
+      waMsg: "Բարև, ինձ հետաքրքրում է՝ {t}", withX: "Լրացուցիչ վայրերով", readMore: "Կարդալ ավելին ↓", readLess: "Փակել ↑", incH: "Ինչ է ներառված", inc: "Ներառված է", exc: "Ներառված չէ", more: "Ավելին տուրի մասին" }
+  };
+  var id = new URLSearchParams(location.search).get("id") || "";
+  if (id === "t2") id = "t1"; // the old "Florence tour 2" is now part of the Florence tour
+  var adults = 2, pics = [], cur = 0;
+  function t() { return S[IT.state.lang]; }
+  // Long description: the first paragraph is shown, the rest opens with "Read more"
+  var longOpen = false;
+  function longHTML(text, u) {
+    var raw = text.split(/\n\s*\n/).filter(Boolean);
+    var ps = raw.map(function (p) {
+      var h = /^#{1,6}\s+([\s\S]*)$/.exec(p);
+      var s = esc(h ? h[1] : p).replace(/\*\*([\s\S]+?)\*\*/g, "<strong>$1</strong>");
+      return flags(h ? '<h3 class="long-h">' + s + "</h3>" : "<p>" + s + "</p>");
+    });
+    var keep = /^#/.test(raw[0]) ? 2 : 1; // a heading stays visible with the first paragraph
+    if (ps.length <= keep) return ps.join("");
+    return ps.slice(0, keep).join("") + '<div class="long-more" id="long-more"' + (longOpen ? "" : " hidden") + ">" + ps.slice(keep).join("") + "</div>" +
+      '<button type="button" class="read-more" data-readmore aria-expanded="' + longOpen + '" aria-controls="long-more">' + esc(longOpen ? u.readLess : u.readMore) + "</button>";
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-readmore]"); if (!b) return;
+    longOpen = !longOpen; document.getElementById("long-more").hidden = !longOpen;
+    b.setAttribute("aria-expanded", String(longOpen)); b.textContent = longOpen ? t().readLess : t().readMore;
+  });
+  // 🇦🇲 and 🇮🇹 emojis show as letters on Windows, so they are drawn as small flags instead
+  function flags(html) {
+    return html.replace(/🇦🇲/g, '<span class="fl fl-am" role="img" aria-label="Armenia"></span>')
+      .replace(/🇮🇹/g, '<span class="fl fl-it" role="img" aria-label="Italy"></span>');
+  }
+  function tour() { return IT.TOURS.filter(function (x) { return x.id === id; })[0]; }
+  // Which route lists are drawn in red: normally the second one (extra destinations, the island); with redFirst the first (the Vatican)
+  function red(x, gi) { return x.redFirst ? gi === 0 : gi > 0; }
+  function price(p, n) { return IT.priceFor(p, n); }
+
+  var GROUP_TOURS = ["t1", "t5", "t3", "t17", "t7", "t19", "t4", "t8"];
+  function render() {
+    var x = tour(), u = t(), lang = IT.state.lang;
+    document.documentElement.lang = lang;
+    document.getElementById("back").textContent = u.back;
+    document.getElementById("foot-home").textContent = u.home;
+    document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === lang)); });
+    var page = document.getElementById("page");
+    if (!x) { page.innerHTML = '<div class="notfound"><h1>' + esc(u.notFound) + '</h1><a class="btn btn-coral" href="./#tours">' + esc(u.seeAll) + "</a></div>"; return; }
+    var L = x[lang];
+    document.title = L.t + " · Ital Travel";
+    pics = (GALLERY[x.id] || [IT.IMG[x.id]]).slice();
+    var n = Math.min(pics.length, 5);
+    var gal = '<div class="gallery n' + n + '">' + pics.slice(0, 5).map(function (src, i) {
+      var media = /\.mp4$/.test(src) ? '<video src="' + esc(src) + '" muted autoplay loop playsinline preload="metadata"></video><span class="play" aria-hidden="true">▶</span>'
+        : '<img src="' + esc(src) + '" alt="" ' + (i ? 'loading="lazy"' : "") + (i === 0 && (GPOS[x.id] || IT.POS[x.id]) ? ' style="object-position:' + (GPOS[x.id] || IT.POS[x.id]) + '"' : "") + ">";
+      return '<button type="button" data-pic="' + i + '" aria-label="' + esc(L.t) + " " + (i + 1) + '">' + media + (cap(src) ? '<span class="cap">' + esc(cap(src)) + "</span>" : "") +
+        (i === Math.min(n, 5) - 1 && pics.length > 1 ? '<span class="more">' + esc(u.photos.replace("{n}", pics.length)) + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+    var facts = [IT.cityLabel(x)];
+    facts.push(x.prices || x.from ? (IT.t().from + " " + IT.money(IT.fromPrice(x)) + (x.fromPP ? " " + IT.t().per : "")) : u.onReq);
+    var hl = '<section class="hl" aria-label="' + esc(IT.t().highlights) + '">' + IT.highlights(x).map(function (o) {
+      return '<div class="hl-' + o.k + '">' + IT.ICON[o.k] + "<span><b>" + esc(o.h) + "</b><small>" + esc(o.v) + "</small></span></div>";
+    }).join("") + "</section>";
+    var ln = IT.LANGS[x.id] && IT.LANGS[x.id].note;
+    if (ln) L = Object.assign({}, L, { n: (L.n || []).concat(ln[lang]) });
+    var ie = (IT.INCL[x.id] || {})[lang], long = ((IT.LONG[x.id] || {})[lang]) || "";
+    function ieList(items, cls) { return '<ul class="ie ' + cls + '">' + items.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul>"; }
+    // Stops are numbered straight through all groups so they match the pins on the map
+    // (with splitMap every option has its own map and starts again from 1).
+    var pins = IT.MAP[x.id], k = 0, split = pins && x.splitMap;
+    var stops = L.g.map(function (g, gi) {
+      var start = split ? 0 : k;
+      return '<div class="itin">' + (g.h ? "<h3>" + esc(g.h) + "</h3>" : "") + (split ? '<div class="map-slot" data-g="' + gi + '"></div>' : "") + '<ol class="stops' + (red(x, gi) ? " g2" : "") + (pins && pins.places ? " routes" : "") + '" style="counter-reset:s ' + start + '">' + g.a.map(function (s) {
+        var i = k++, has = pins && !pins.places && pins[i], route = pins && pins.places && placesIn(pins, s).length;
+        return "<li" + (has ? ' data-stop="' + i + '" tabindex="0" role="button"' : route ? ' data-route tabindex="0" role="button"' : "") + "><span>" + esc(s) + "</span></li>";
+      }).join("") + "</ol>" +
+      (g.x && g.x.length ? '<div class="notes">' + g.x.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("") + "</div>" : "") + "</div>"; }).join("");
+    if (pins && !split) stops = '<div class="map-slot"></div>' + stops;
+    var pr, cn = IT.state.cur !== "EUR" ? '<p class="small">' + esc(IT.t().curNote) + "</p>" : "";
+    if (x.prices) {
+      var on = adults <= 2 ? 0 : adults === 3 ? 1 : adults === 4 ? 2 : 3;
+      pr = '<div class="stepper"><span>' + esc(u.adults) + "<small>" + esc(u.kidsFree) + '</small></span><div class="ctl"><button type="button" data-adj="-1" aria-label="−1">−</button><output>' + adults + '</output><button type="button" data-adj="1" aria-label="+1">+</button></div></div>' +
+        '<div class="price"><div class="tot"><span>' + esc(u.total.replace("{n}", adults)) + "</span><b>" + IT.money(IT.tourPrice(x, adults)) + "</b></div></div>" +
+        (x.pricesX ? '<p class="xtra"><span>' + esc(u.withX) + "</span><b>" + IT.money(price(x.pricesX, adults)) + "</b></p>" : "") +
+        '<p class="small">' + esc(u.payDay) + "</p>" + cn;
+    } else if (x.from) pr = '<div class="price"><div class="tot"><span>' + esc(IT.t().availFrom) + (x.fromPP ? " · " + esc(IT.t().per) : "") + "</span><b>" + IT.money(x.from) + '</b></div></div><p class="small">' + esc(u.onReqP) + "</p>" + cn;
+    else pr = '<p class="onreq">' + esc(u.onReq) + '</p><p class="small">' + esc(u.onReqP) + "</p>";
+    var wa = "https://wa.me/393281770199?text=" + encodeURIComponent(u.waMsg.replace("{t}", L.t));
+    // Large groups (10+ people): a request box under the price on these tours
+    var G = IT.t(), grp = GROUP_TOURS.indexOf(x.id) < 0 ? "" : '<section class="card grp"><h2>' + esc(G.grpH) + "</h2><p>" + esc(G.grpP) + '</p><ul class="perks">' +
+      [G.gp2, G.gp3].map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/393281770199?text=' +
+      encodeURIComponent(G.waGroup + L.t) + '"><svg><use href="#i-wa"/></svg>' + esc(G.qSend) + "</a></section>";
+    var others = IT.TOURS.filter(function (y) { return y.id !== x.id; }).map(function (y) {
+      return '<a class="ocard" href="tour.html?id=' + y.id + '"><img src="' + IT.IMG[y.id] + '" alt="" loading="lazy"' + (IT.POS[y.id] ? ' style="object-position:' + IT.POS[y.id] + '"' : "") + "><span><small>" + esc(IT.cityLabel(y)) + "</small><b>" + esc(y[lang].t) + "</b></span></a>";
+    }).join("");
+    page.innerHTML =
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Ital Travel</a><span>›</span><a href="./#tours">' + esc(u.tours) + "</a><span>›</span><span>" + esc(L.t) + "</span></nav>" +
+      '<div class="head"><span class="kind">' + esc(IT.kindLabel(x)) + "</span><h1>" + esc(L.t) + '</h1><div class="facts">' + facts.map(function (f) { return "<span>" + esc(f) + "</span>"; }).join("") + "</div></div>" + gal + hl +
+      '<div class="layout"><div style="display:grid;gap:18px;min-width:0"><section class="card"><h2>' + esc(u.about) + '</h2><p class="lead">' + esc(L.d) + "</p></section>" +
+      '<section class="card long" aria-label="' + esc(u.more) + '">' + longHTML(long, u) + "</section>" +
+      '<section class="card"><h2>' + esc(u.plan) + "</h2>" + stops + "</section>" +
+      (ie && ie.inc.length ? '<section class="card"><h2>' + esc(u.incH) + "</h2>" + ieList(ie.inc, "yes") + "</section>" : "") +
+      (L.n && L.n.length ? '<section class="card"><h2>' + esc(u.notes) + '</h2><div class="notes">' + L.n.map(function (s) { return "<p>" + esc(s) + "</p>"; }).join("") + "</div></section>" : "") + "</div>" +
+      '<aside class="side"><section class="card"><h2>' + esc(u.price) + "</h2>" + pr + '<a class="btn btn-coral" href="./?book=' + x.id + '">' + esc(u.book) + '</a><a class="btn btn-wa" target="_blank" rel="noopener" href="' + wa + '"><svg><use href="#i-wa"/></svg>' + esc(u.ask) + "</a></section>" + grp + "</aside></div>" +
+      '<section class="others"><h2>' + esc(u.others) + '</h2><div class="ogrid">' + others + "</div></section>";
+    drawMap(x, L);
+  }
+
+  // Route map with numbered pins (Leaflet + free map tiles). Map elements are kept between re-renders.
+  // Usually one map per tour; a tour with splitMap (Rome) gets one map per option, placed above that option's list.
+  var mapEl = null, map = null, layers = null, markers = [], MAPS = {};
+  function mapAt(key, slot) {
+    var M = MAPS[key];
+    if (!M) {
+      if (!slot) return null;
+      M = MAPS[key] = { el: document.createElement("div") };
+      M.el.className = "map"; slot.replaceWith(M.el);
+      M.map = window.L.map(M.el, { scrollWheelZoom: false });
+      window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(M.map);
+      M.layers = window.L.layerGroup().addTo(M.map);
+    } else if (slot) { slot.replaceWith(M.el); M.map.invalidateSize(); }
+    M.layers.clearLayers();
+    return M;
+  }
+  function drawMap(x, L) {
+    var pins = IT.MAP[x.id];
+    if (!pins || !window.L) return;
+    markers = [];
+    if (x.splitMap) { // one map per option: first option green, the second red
+      var k = 0;
+      L.g.forEach(function (g, gi) {
+        var M = mapAt(gi, document.querySelector('.map-slot[data-g="' + gi + '"]')), pts = [];
+        g.a.forEach(function (name, n) {
+          var i = k++, p = pins[i]; if (!p || !M) return;
+          pts.push(p);
+          markers[i] = window.L.marker(p, { icon: window.L.divIcon({ className: "pin" + (red(x, gi) ? " g2" : ""), html: "<span>" + (n + 1) + "</span>", iconSize: [30, 30], iconAnchor: [15, 15] }), title: name })
+            .bindPopup("<b>" + (n + 1) + ".</b> " + esc(name)).addTo(M.layers);
+        });
+        if (!M || !pts.length) return;
+        if (pts.length > 1) window.L.polyline(pts, { color: red(x, gi) ? "#CD212A" : "#009246", weight: 3, opacity: .75 }).addTo(M.layers);
+        if (!M.map._loaded) M.map.fitBounds(pts, { padding: [30, 30] });
+      });
+      return;
+    }
+    var M = mapAt("all", document.querySelector(".map-slot")); if (!M) return;
+    mapEl = M.el; map = M.map; layers = M.layers;
+    if (pins.places) { // destinations map (Tuscany): named pins, Florence as the starting point
+      var hy = IT.state.lang === "hy", st = pins.start;
+      allPts = [];
+      function label(p, start) {
+        var m = window.L.marker([p[0], p[1]], { icon: window.L.divIcon({ className: "pin" + (start ? " start" : " dest"), html: "<span></span>", iconSize: [18, 18], iconAnchor: [9, 9] }), title: hy ? p[3] : p[2] })
+          .bindTooltip(esc(hy ? p[3] : p[2]), { permanent: true, direction: p[4] || "right", offset: [p[4] === "left" ? -8 : p[4] === "right" ? 8 : 0, p[4] === "top" ? -8 : p[4] === "bottom" ? 8 : 0], className: "pin-label" + (start ? " start" : "") }).addTo(layers);
+        m.place = p; markers.push(m); allPts.push([p[0], p[1]]);
+      }
+      if (st) label(st, true);
+      pins.places.forEach(function (p) { label(p); });
+      if (!map._loaded) map.fitBounds(allPts, { padding: [40, 40] });
+      return;
+    }
+    var k = 0, all = [];
+    L.g.forEach(function (g, gi) {
+      var line = [], r = red(x, gi), color = r ? "#CD212A" : "#009246";
+      g.a.forEach(function (name) {
+        var i = k++, p = pins[i]; if (!p) return;
+        line.push(p); all.push(p);
+        markers[i] = window.L.marker(p, { icon: window.L.divIcon({ className: "pin" + (r ? " g2" : ""), html: "<span>" + (i + 1) + "</span>", iconSize: [30, 30], iconAnchor: [15, 15] }), title: name })
+          .bindPopup("<b>" + (i + 1) + ".</b> " + esc(name)).addTo(layers);
+      });
+      if (line.length > 1) window.L.polyline(line, { color: color, weight: 3, opacity: .75, dashArray: r ? "6 8" : null }).addTo(layers);
+    });
+    if (!map._loaded) map.fitBounds(all, { padding: [30, 30] });
+  }
+  // Tuscany: which map places a route of the list mentions (by the words saved with each place)
+  var allPts = [], activeRoute = null;
+  function placesIn(pins, text) {
+    return [pins.start].concat(pins.places).filter(function (p) { return p && (p[5] || []).some(function (w) { return text.indexOf(w) >= 0; }); });
+  }
+  function showRoute(li) {
+    var pins = IT.MAP[id], text = li.textContent, hit = placesIn(pins, text);
+    if (!hit.length || !map) return;
+    var again = activeRoute === li; // pressing the same route again shows all places
+    document.querySelectorAll("[data-route]").forEach(function (x) { x.classList.toggle("on", !again && x === li); });
+    activeRoute = again ? null : li;
+    markers.forEach(function (m) { var on = again || hit.indexOf(m.place) >= 0; var el = m.getElement(), tt = m.getTooltip() && m.getTooltip().getElement();
+      if (el) el.classList.toggle("dim", !on); if (tt) tt.classList.toggle("dim", !on); });
+    mapEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    var pts = again ? allPts : hit.map(function (p) { return [p[0], p[1]]; });
+    if (pts.length === 1) map.flyTo(pts[0], 12, { duration: .8 }); else map.flyToBounds(pts, { padding: [90, 90], maxZoom: 10, duration: .8 });
+  }
+  document.addEventListener("click", function (e) { var li = e.target.closest("[data-route]"); if (li) showRoute(li); });
+  document.addEventListener("keydown", function (e) { var li = e.target.closest && e.target.closest("[data-route]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showRoute(li); } });
+  function focusStop(i) {
+    var m = markers[i]; if (!m) return;
+    var mp = m._map; // the map this stop is on (Rome has two)
+    mp.getContainer().scrollIntoView({ behavior: "smooth", block: "center" });
+    mp.flyTo(m.getLatLng(), 16, { duration: .6 }); m.openPopup();
+  }
+  document.addEventListener("click", function (e) { var li = e.target.closest("[data-stop]"); if (li) focusStop(+li.dataset.stop); });
+  document.addEventListener("keydown", function (e) { var li = e.target.closest && e.target.closest("[data-stop]"); if (li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); focusStop(+li.dataset.stop); } });
+
+  // Photo viewer
+  var viewer = document.getElementById("viewer"), vimg = document.getElementById("v-img");
+  // A video in the gallery (.mp4) plays in the viewer instead of the picture
+  var vvid = document.getElementById("v-vid");
+  function show(i) {
+    cur = (i + pics.length) % pics.length;
+    var isVid = /\.mp4$/.test(pics[cur]);
+    vimg.hidden = isVid; vvid.hidden = !isVid;
+    if (isVid) { vvid.src = pics[cur]; vvid.play().catch(function () {}); } else { vvid.pause(); vimg.src = pics[cur]; }
+    document.getElementById("v-count").textContent = (cap(pics[cur]) ? cap(pics[cur]) + " · " : "") + (cur + 1) + " / " + pics.length; }
+  function openV(i) { show(i); viewer.hidden = false; document.getElementById("v-close").focus(); }
+  function closeV() { viewer.hidden = true; vvid.pause(); }
+  document.getElementById("v-prev").onclick = function () { show(cur - 1); };
+  document.getElementById("v-next").onclick = function () { show(cur + 1); };
+  document.getElementById("v-close").onclick = closeV;
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) closeV(); });
+  var sx = null;
+  viewer.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", function (e) { if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  document.addEventListener("keydown", function (e) { if (viewer.hidden) return; if (e.key === "Escape") closeV(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+
+  document.addEventListener("click", function (e) {
+    var el;
+    if ((el = e.target.closest("[data-pic]"))) { openV(+el.dataset.pic); return; }
+    if ((el = e.target.closest("#page [data-adj]"))) { e.stopImmediatePropagation(); adults = Math.max(2, Math.min(tour().max || 30, adults + (+el.dataset.adj))); render(); return; }
+  }, true);
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-lang]")) setTimeout(render, 0); });
+  document.addEventListener("it-cur", function () { render(); });
+
+  IT.init({});
+  render();
+})();
+</script>
+</body>
+</html>

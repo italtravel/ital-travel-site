@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Լավագույն տուրեր | Տուրեր դեպի Իտալիա՝ հայերենով | Ital Travel</title>
 <meta name="description" content="Տուրեր դեպի Իտալիա հայերենով՝ Ֆլորենցիա, Հռոմ, Վատիկան, Վենետիկ և Տոսկանա։ Իտալիա տուր Հայաստանից և աշխարհի տարբեր երկրներից՝ զբոսատուրեր, խոհարարական դասեր, գինու տուրեր և տրանսֆեր։ Ամրագրեք ձեր տուրը առցանց։">
-<link rel="alternate" hreflang="hy" href="https://italtravel.am/top-tours"><link rel="alternate" hreflang="en" href="https://italtravel.am/top-tours?lang=en"><link rel="alternate" hreflang="x-default" href="https://italtravel.am/top-tours">
+<link rel="alternate" hreflang="hy" href="https://italtravel.am/top-tours"><link rel="alternate" hreflang="en" href="https://italtravel.am/en-top-tours"><link rel="alternate" hreflang="x-default" href="https://italtravel.am/top-tours">
 <link rel="canonical" href="https://italtravel.am/top-tours">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"TravelAgency","@id":"https://italtravel.am/#org","name":"Ital Travel","alternateName":["Ital·Travel","Իտալ Թրավել"],"url":"https://italtravel.am/","logo":"https://italtravel.am/img/apple-touch-icon.png","image":"https://italtravel.am/img/share.png",
@@ -1307,7 +1307,7 @@ body.bk-open { overflow: hidden; }
   var viewUrlSet = false;
   function setViewUrl() {
     var s = VIEW_SLUG[viewKey()]; if (!s) return;
-    try { history.replaceState(history.state, "", "/" + s + (IT.state.lang === "en" ? "?lang=en" : "") + location.hash); viewUrlSet = true; } catch (e) {}
+    try { history.replaceState(history.state, "", IT.langPath("/" + s, IT.state.lang) + location.hash); viewUrlSet = true; } catch (e) {}
     viewSeo();
   }
   function showCity(c, quiet) {
@@ -1376,7 +1376,7 @@ body.bk-open { overflow: hidden; }
     var s = IT.slugOf("", x.id), q = [];
     if (IT.state.lang === "en") q.push("lang=en");
     if (searchN && searchN !== 2) q.push("n=" + searchN);
-    return (s ? s : "trip.html?id=" + x.id) + (q.length ? (s ? "?" : "&") + q.join("&") : "");
+    return IT.langHref((s ? s : "trip.html?id=" + x.id) + (q.length ? (s ? "?" : "&") + q.join("&") : ""), IT.state.lang);
   }
   function goTour(x) { if (x) location.href = tourHref(x); }
 
