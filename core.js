@@ -1114,7 +1114,7 @@
     IMG: IMG, PIMG: PIMG, POS: POS, SMALL: SMALL,
     UI: UI, CITY: CITY, PLACES: PLACES, TOURS: TOURS, GUIDES: GUIDES, state: state,
     // Instagram feed for the homepage: the JSON feed address from behold.so (e.g. "https://feeds.behold.so/AbC123"). Empty = show our own photos.
-    IG_FEED: "https://feeds.behold.so/6U4JQewC2XuDlVz49SFL",    consent: consent,
+    IG_FEED: "",    consent: consent,
     seo: seo, seoTour: seoTour, SEO_HOME: SEO_HOME, pageUrl: pageUrl, SLUG: SLUG, slugOf: slugOf, enHref: enHref, langHref: langHref, langPath: langPath, qp: qp, hist: hist,
     t: t, esc: esc, money: money, eur: eur, priceInfo: priceInfo, priceFor: priceFor, tourPrice: tourPrice, fromPrice: fromPrice, kindLabel: kindLabel, cityLabel: cityLabel, count: count, setAdults: setAdults, TAGS: TAGS, INCL: INCL, tipGroups: tipGroups, LONG: LONG, MAP: MAP, LANGS: LANGS, langLabel: langLabel, ICON: ICON, highlights: highlights, WA: WA, COMPANY: COMPANY,
     L: function (x) { return x[state.lang]; },
